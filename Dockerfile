@@ -71,7 +71,7 @@ RUN git clone https://github.com/open-telemetry/opentelemetry-cpp-contrib.git /s
 
 FROM ${DEBIAN_IMAGE}
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      libstdc++6 libcurl4 libssl3 zlib1g libpcre2-8-0 tzdata ca-certificates curl \
+      libstdc++6 libcurl4 libssl3 zlib1g libpcre2-8-0 libprotobuf32 tzdata ca-certificates curl \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /usr/local/openresty /usr/local/openresty
