@@ -78,7 +78,7 @@ COPY --from=build /usr/local/openresty /usr/local/openresty
 COPY --from=build /opt/otel-nginx/otel_ngx_module.so /usr/local/openresty/nginx/modules/otel_ngx_module.so
 
 RUN ln -sf /usr/local/openresty/bin/openresty /usr/bin/openresty \
- && mkdir -p /usr/local/openresty/nginx/logs /var/run/openresty
+ && mkdir -p /usr/local/openresty/nginx/logs /var/run/openresty /var/log/nginx
 
 ENV PATH=/usr/local/openresty/luajit/bin:/usr/local/openresty/nginx/sbin:/usr/local/openresty/bin:$PATH
 
