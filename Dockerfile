@@ -78,7 +78,10 @@ COPY --from=build /usr/local/openresty /usr/local/openresty
 COPY --from=build /opt/otel-nginx/otel_ngx_module.so /usr/local/openresty/nginx/modules/otel_ngx_module.so
 
 RUN ln -sf /usr/local/openresty/bin/openresty /usr/bin/openresty \
- && mkdir -p /usr/local/openresty/nginx/logs /var/run/openresty /var/log/nginx
+ && mkdir -p /usr/local/openresty/nginx/logs /var/run/openresty /var/log/nginx \
+ # Workers run as nobody (OpenResty default); per-request log files and temp dirs
+ # must be writable after the privilege drop.
+ && chown -R 65534:65534 /var/log/nginx /var/run/openresty
 
 ENV PATH=/usr/local/openresty/luajit/bin:/usr/local/openresty/nginx/sbin:/usr/local/openresty/bin:$PATH
 
