@@ -58,6 +58,7 @@ COPY docker/nginx.cmake /patch/nginx.cmake
 RUN git clone https://github.com/open-telemetry/opentelemetry-cpp-contrib.git /src/contrib \
  && cd /src/contrib && git checkout ${CONTRIB_COMMIT} \
  && cp /patch/nginx.cmake instrumentation/nginx/nginx.cmake \
+ && sed -i 's/^add_dependencies(otel_ngx_module project_nginx)/if (NOT DEFINED NGINX_SOURCE_DIR)\n  add_dependencies(otel_ngx_module project_nginx)\nendif()/' instrumentation/nginx/CMakeLists.txt \
  && cmake -S instrumentation/nginx -B /src/otel-nginx \
       -DCMAKE_BUILD_TYPE=Release \
       -DNGINX_WITH_COMPAT=ON \
