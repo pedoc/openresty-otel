@@ -56,4 +56,5 @@ set(NGINX_INCLUDE_DIRS
   ${NGINX_DIR}/src/event
   ${NGINX_DIR}/src/http
   ${NGINX_DIR}/src/http/modules
+  ${NGINX_DIR}/src/http/v2
 )
